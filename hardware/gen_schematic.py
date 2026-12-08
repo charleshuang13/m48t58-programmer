@@ -57,14 +57,26 @@ out.append(f'<rect width="{W}" height="{H}" fill="#ffffff"/>')
 text(60, 56, "M48T58 芯片编程器 · 原理图", 34, "#111", "start", "bold")
 text(60, 88, "DIP-28 离线读写  |  主控 GD32F103C8T6  |  USB 转串口 CH340N  |  v1.0  2026-12-08", 17, C_GRAY)
 
-# 电源轨
-line(60, 124, 1740, 124, C_PWR, 5)
-text(64, 116, "5V", 18, C_PWR, "start", "bold")
+# 电源轨：5V 给芯片/USB，3.3V 给 MCU 和缓冲器，两条分开画
+C_3V3 = "#d97706"
+line(60, 116, 1740, 116, C_PWR, 5)
+text(64, 108, "5V", 18, C_PWR, "start", "bold")
+line(60, 150, 1740, 150, C_3V3, 4)
+text(64, 168, "3.3V", 18, C_3V3, "start", "bold")
+
+# 轨上标清楚谁吃哪一路
+text(120, 108, "→ U1 核心板 5V 脚 · U2 VCC · J2 pin28/pin26 · R1~R3 上拉 · R8 电源灯", 13, C_GRAY)
+text(120, 168, "→ U3 74LVC245A VCC · R4 上拉 · R17 状态灯 · J3 调试口（均由 U1 的 3.3V 引脚输出）", 13, C_GRAY)
+
+# U1 的 3.3V 输出接到 3.3V 轨
+line(760, 176, 760, 150, C_3V3, 3)
+out.append(f'<circle cx="760" cy="150" r="5" fill="{C_3V3}"/>')
+
 line(60, 1262, 1740, 1262, C_PWR, 5)
 text(64, 1286, "GND", 18, C_PWR, "start", "bold")
 
 # ═════════════════ 1. USB 输入 ═════════════════
-MX, MY, MW, MH = 60, 160, 250, 460
+MX, MY, MW, MH = 60, 186, 250, 460
 module(MX, MY, MW, MH, "USB-C 输入 / 保护", C_PWR)
 t = MX + 16
 text(t, MY + 80, "J1  Type-C 16P 母座", 16, "#111", "start", "bold")
@@ -83,7 +95,7 @@ text(t, MY + 402, "M48T58 的 4.75V 下限。", 13, C_CTRL)
 line(MX + MW, 222, 350, 222, C_PWR, 4)
 
 # ═════════════════ 2. CH340N ═════════════════
-CX, CY, CW, CH = 350, 160, 240, 330
+CX, CY, CW, CH = 350, 186, 240, 330
 module(CX, CY, CW, CH, "USB 转串口", C_UART)
 text(CX + 16, CY + 80, "U2  CH340N (SOP-8)", 16, "#111", "start", "bold")
 text(CX + 16, CY + 112, "5 VCC = 5V    3 GND", 14, "#111")
@@ -124,7 +136,7 @@ text(LX2 + 16, LY2 + 166, "低电平点亮；无芯片/出错时亮", 12, C_GRAY
 text(LX2 + 16, LY2 + 188, "心跳灯用核心板自带 PC13（1Hz）", 12, C_GRAY)
 
 # ═════════════════ 4. 主控 ═════════════════
-UX, UY, UW, UH = 630, 150, 380, 1010
+UX, UY, UW, UH = 630, 176, 380, 984
 module(UX, UY, UW, UH, "主控 GD32F103C8T6  (LQFP48)", "#243b55")
 text(UX + 16, UY + 72, "U1   72MHz / 64KB Flash / 20KB RAM", 15, C_GRAY)
 
@@ -132,7 +144,7 @@ lx = UX + 20
 text(lx, UY + 116, "电源 / 调试", 16, "#243b55", "start", "bold")
 line(lx, UY + 126, lx + 160, UY + 126, "#243b55", 1)
 yy = UY + 158
-for s, c in [("5V  ← 5V 输入", C_PWR), ("GND", C_PWR), ("3.3V → 输出给 245 / 上拉", C_PWR),
+for s, c in [("5V  ← 5V 轨（只给 LDO 输入）", C_PWR), ("GND", C_PWR), ("3.3V → 3.3V 轨（LDO 输出）", C_3V3),
              ("PA13 → SWDIO", C_GRAY), ("PA14 → SWCLK", C_GRAY), ("PC13 → LED", C_GRAY)]:
     text(lx, yy, s, 14, c)
     yy += 30
@@ -202,7 +214,7 @@ for i in range(8):
     text(BX + BW + 4, y - 4, f"DQ{i}", 11, C_DATA, "start", "bold", bg="#ffffff")
 
 # ═════════════════ 6. ZIF 座 ═════════════════
-ZX, ZY, ZW, ZH = 1330, 150, 410, 1010
+ZX, ZY, ZW, ZH = 1330, 176, 410, 984
 module(ZX, ZY, ZW, ZH, "J2  M48T58  ZIF-28  (600mil)", "#7a3ea1")
 text(ZX + 14, ZY + 72, "物理脚序 ↔ 信号（画 PCB 照此表连）", 14, C_GRAY)
 
@@ -243,14 +255,14 @@ for i in range(14):
     text(ZX + 260, y, sr, 16, cr)
 
 # 电源进 ZIF
-line(ZX + 130, 124, ZX + 130, ZY, C_PWR, 4)
+line(ZX + 130, 116, ZX + 130, ZY, C_PWR, 4)
 line(ZX + 320, 1262, ZX + 320, ZY + ZH, C_PWR, 4)
 
 # ═════════════════ 图例 ═════════════════
 LY = 1310
 x = 60
 for c, s in [(C_ADDR, "地址总线 13"), (C_DATA, "数据总线 8"), (C_CTRL, "控制线 3"),
-             (C_FT, "FT / 上拉"), (C_UART, "串口 2"), (C_PWR, "电源")]:
+             (C_FT, "FT / 上拉"), (C_UART, "串口 2"), (C_PWR, "5V"), ("#d97706", "3.3V")]:
     line(x, LY, x + 26, LY, c, 4)
     text(x + 32, LY + 5, s, 14, "#333")
     x += 175
