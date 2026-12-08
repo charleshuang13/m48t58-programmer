@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1580" viewBox="0 0 1320 1580">
+<rect width="1320" height="1580" fill="#ffffff"/>
+<text x="50" y="56" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="32" fill="#111" text-anchor="start" font-weight="bold">M48T58 编程器 · 接线对照表</text>
+<text x="50" y="88" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#6b7280" text-anchor="start" font-weight="normal">ZIF-28 座逐个引脚 → GD32F103C8T6   |   画 PCB 就照这张表连</text>
+<rect x="40" y="98" width="1240" height="44" fill="#243b55" rx="6"/>
+<text x="50" y="130" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#ffffff" text-anchor="start" font-weight="bold">ZIF 脚</text>
+<text x="140" y="130" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#ffffff" text-anchor="start" font-weight="bold">芯片信号</text>
+<text x="330" y="130" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#ffffff" text-anchor="start" font-weight="bold">方向</text>
+<text x="450" y="130" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#ffffff" text-anchor="start" font-weight="bold">GD32 引脚</text>
+<text x="600" y="130" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#ffffff" text-anchor="start" font-weight="bold">中间器件 74LVC245A</text>
+<text x="840" y="130" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#ffffff" text-anchor="start" font-weight="bold">备注</text>
+<rect x="40" y="142" width="1240" height="42" fill="#f6f7fb"/>
+<text x="58" y="170" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="18" fill="#111" text-anchor="start" font-weight="bold">1</text>
+<text x="140" y="170" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#e07b1a" text-anchor="start" font-weight="bold">FT</text>
+<text x="330" y="170" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#6b7280" text-anchor="start" font-weight="normal">芯片→MCU</text>
+<text x="450" y="170" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="normal">PA8</text>
+<text x="600" y="170" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal">—</text>
+<text x="840" y="170" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#555" text-anchor="start" font-weight="normal">开漏输出，10k 上拉到 3.3V</text>
+<text x="58" y="212" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="18" fill="#111" text-anchor="start" font-weight="bold">2</text>
+<text x="140" y="212" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f5fd0" text-anchor="start" font-weight="bold">A12</text>
+<text x="330" y="212" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#6b7280" text-anchor="start" font-weight="normal">MCU→芯片</text>
+<text x="450" y="212" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="normal">PB4</text>
+<text x="600" y="212" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal">—</text>
+<text x="840" y="212" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#555" text-anchor="start" font-weight="normal">PB3/PB4 需关 JTAG（SWJ_NOJTAG）</text>
+<rect x="40" y="226" width="1240" height="42" fill="#f6f7fb"/>
+<text x="58" y="254" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="18" fill="#111" text-anchor="start" font-weight="bold">3</text>
+<text x="140" y="254" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f5fd0" text-anchor="start" font-weight="bold">A7</text>
+<text x="330" y="254" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#6b7280" text-anchor="start" font-weight="normal">MCU→芯片</text>
+<text x="450" y="254" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="normal">PA7</text>
+<text x="600" y="254" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal">—</text>
+<text x="840" y="254" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#555" text-anchor="start" font-weight="normal"></text>
+<text x="58" y="296" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="18" fill="#111" text-anchor="start" font-weight="bold">4</text>
+<text x="140" y="296" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f5fd0" text-anchor="start" font-weight="bold">A6</text>
+<text x="330" y="296" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#6b7280" text-anchor="start" font-weight="normal">MCU→芯片</text>
+<text x="450" y="296" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="normal">PA6</text>
+<text x="600" y="296" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal">—</text>
+<text x="840" y="296" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#555" text-anchor="start" font-weight="normal"></text>
+<rect x="40" y="310" width="1240" height="42" fill="#f6f7fb"/>
+<text x="58" y="338" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="18" fill="#111" text-anchor="start" font-weight="bold">5</text>
+<text x="140" y="338" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f5fd0" text-anchor="start" font-weight="bold">A5</text>
+<text x="330" y="338" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#6b7280" text-anchor="start" font-weight="normal">MCU→芯片</text>
+<text x="450" y="338" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="normal">PA5</text>
+<text x="600" y="338" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal">—</text>
+<text x="840" y="338" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#555" text-anchor="start" font-weight="normal"></text>
+<text x="58" y="380" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="18" fill="#111" text-anchor="start" font-weight="bold">6</text>
+<text x="140" y="380" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f5fd0" text-anchor="start" font-weight="bold">A4</text>
+<text x="330" y="380" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#6b7280" text-anchor="start" font-weight="normal">MCU→芯片</text>
+<text x="450" y="380" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="normal">PA4</text>
+<text x="600" y="380" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal">—</text>
+<text x="840" y="380" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#555" text-anchor="start" font-weight="normal"></text>
+<rect x="40" y="394" width="1240" height="42" fill="#f6f7fb"/>
+<text x="58" y="422" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="18" fill="#111" text-anchor="start" font-weight="bold">7</text>
+<text x="140" y="422" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f5fd0" text-anchor="start" font-weight="bold">A3</text>
+<text x="330" y="422" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#6b7280" text-anchor="start" font-weight="normal">MCU→芯片</text>
+<text x="450" y="422" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="normal">PA3</text>
+<text x="600" y="422" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal">—</text>
+<text x="840" y="422" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#555" text-anchor="start" font-weight="normal"></text>
+<text x="58" y="464" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="18" fill="#111" text-anchor="start" font-weight="bold">8</text>
+<text x="140" y="464" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f5fd0" text-anchor="start" font-weight="bold">A2</text>
+<text x="330" y="464" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#6b7280" text-anchor="start" font-weight="normal">MCU→芯片</text>
+<text x="450" y="464" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="normal">PA2</text>
+<text x="600" y="464" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal">—</text>
+<text x="840" y="464" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#555" text-anchor="start" font-weight="normal"></text>
+<rect x="40" y="478" width="1240" height="42" fill="#f6f7fb"/>
+<text x="58" y="506" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="18" fill="#111" text-anchor="start" font-weight="bold">9</text>
+<text x="140" y="506" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f5fd0" text-anchor="start" font-weight="bold">A1</text>
+<text x="330" y="506" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#6b7280" text-anchor="start" font-weight="normal">MCU→芯片</text>
+<text x="450" y="506" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="normal">PA1</text>
+<text x="600" y="506" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal">—</text>
+<text x="840" y="506" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#555" text-anchor="start" font-weight="normal"></text>
+<text x="58" y="548" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="18" fill="#111" text-anchor="start" font-weight="bold">10</text>
+<text x="140" y="548" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f5fd0" text-anchor="start" font-weight="bold">A0</text>
+<text x="330" y="548" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#6b7280" text-anchor="start" font-weight="normal">MCU→芯片</text>
+<text x="450" y="548" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="normal">PA0</text>
+<text x="600" y="548" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal">—</text>
+<text x="840" y="548" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#555" text-anchor="start" font-weight="normal"></text>
+<rect x="40" y="562" width="1240" height="42" fill="#f6f7fb"/>
+<text x="58" y="590" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="18" fill="#111" text-anchor="start" font-weight="bold">11</text>
+<text x="140" y="590" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#12864a" text-anchor="start" font-weight="bold">DQ0</text>
+<text x="330" y="590" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#6b7280" text-anchor="start" font-weight="normal">双向</text>
+<text x="450" y="590" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="normal">PB8</text>
+<text x="600" y="590" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal">A1 / B1   （脚 2 / 18）</text>
+<text x="840" y="590" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#555" text-anchor="start" font-weight="normal">数据线串 100Ω</text>
+<text x="58" y="632" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="18" fill="#111" text-anchor="start" font-weight="bold">12</text>
+<text x="140" y="632" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#12864a" text-anchor="start" font-weight="bold">DQ1</text>
+<text x="330" y="632" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#6b7280" text-anchor="start" font-weight="normal">双向</text>
+<text x="450" y="632" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="normal">PB9</text>
+<text x="600" y="632" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal">A2 / B2   （脚 3 / 17）</text>
+<text x="840" y="632" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#555" text-anchor="start" font-weight="normal">同上</text>
+<rect x="40" y="646" width="1240" height="42" fill="#f6f7fb"/>
+<text x="58" y="674" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="18" fill="#111" text-anchor="start" font-weight="bold">13</text>
+<text x="140" y="674" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#12864a" text-anchor="start" font-weight="bold">DQ2</text>
+<text x="330" y="674" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#6b7280" text-anchor="start" font-weight="normal">双向</text>
+<text x="450" y="674" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="normal">PB10</text>
+<text x="600" y="674" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal">A3 / B3   （脚 4 / 16）</text>
+<text x="840" y="674" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#555" text-anchor="start" font-weight="normal">同上</text>
+<text x="58" y="716" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="18" fill="#111" text-anchor="start" font-weight="bold">14</text>
+<text x="140" y="716" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111111" text-anchor="start" font-weight="bold">VSS</text>
+<text x="330" y="716" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#6b7280" text-anchor="start" font-weight="normal">接地</text>
+<text x="450" y="716" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="normal">GND</text>
+<text x="600" y="716" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal">—</text>
+<text x="840" y="716" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#555" text-anchor="start" font-weight="normal">100µF + 0.1µF 就近放</text>
+<rect x="40" y="730" width="1240" height="42" fill="#f6f7fb"/>
+<text x="58" y="758" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="18" fill="#111" text-anchor="start" font-weight="bold">15</text>
+<text x="140" y="758" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#12864a" text-anchor="start" font-weight="bold">DQ3</text>
+<text x="330" y="758" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#6b7280" text-anchor="start" font-weight="normal">双向</text>
+<text x="450" y="758" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="normal">PB11</text>
+<text x="600" y="758" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal">A4 / B4   （脚 5 / 15）</text>
+<text x="840" y="758" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#555" text-anchor="start" font-weight="normal">数据线串 100Ω</text>
+<text x="58" y="800" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="18" fill="#111" text-anchor="start" font-weight="bold">16</text>
+<text x="140" y="800" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#12864a" text-anchor="start" font-weight="bold">DQ4</text>
+<text x="330" y="800" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#6b7280" text-anchor="start" font-weight="normal">双向</text>
+<text x="450" y="800" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="normal">PB12</text>
+<text x="600" y="800" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal">A5 / B5   （脚 6 / 14）</text>
+<text x="840" y="800" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#555" text-anchor="start" font-weight="normal">同上</text>
+<rect x="40" y="814" width="1240" height="42" fill="#f6f7fb"/>
+<text x="58" y="842" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="18" fill="#111" text-anchor="start" font-weight="bold">17</text>
+<text x="140" y="842" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#12864a" text-anchor="start" font-weight="bold">DQ5</text>
+<text x="330" y="842" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#6b7280" text-anchor="start" font-weight="normal">双向</text>
+<text x="450" y="842" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="normal">PB13</text>
+<text x="600" y="842" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal">A6 / B6   （脚 7 / 13）</text>
+<text x="840" y="842" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#555" text-anchor="start" font-weight="normal">同上</text>
+<text x="58" y="884" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="18" fill="#111" text-anchor="start" font-weight="bold">18</text>
+<text x="140" y="884" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#12864a" text-anchor="start" font-weight="bold">DQ6</text>
+<text x="330" y="884" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#6b7280" text-anchor="start" font-weight="normal">双向</text>
+<text x="450" y="884" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="normal">PB14</text>
+<text x="600" y="884" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal">A7 / B7   （脚 8 / 12）</text>
+<text x="840" y="884" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#555" text-anchor="start" font-weight="normal">同上</text>
+<rect x="40" y="898" width="1240" height="42" fill="#f6f7fb"/>
+<text x="58" y="926" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="18" fill="#111" text-anchor="start" font-weight="bold">19</text>
+<text x="140" y="926" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#12864a" text-anchor="start" font-weight="bold">DQ7</text>
+<text x="330" y="926" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#6b7280" text-anchor="start" font-weight="normal">双向</text>
+<text x="450" y="926" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="normal">PB15</text>
+<text x="600" y="926" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal">A8 / B8   （脚 9 / 11）</text>
+<text x="840" y="926" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#555" text-anchor="start" font-weight="normal">同上</text>
+<text x="58" y="968" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="18" fill="#111" text-anchor="start" font-weight="bold">20</text>
+<text x="140" y="968" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#c0392b" text-anchor="start" font-weight="bold">E1 (/CE)</text>
+<text x="330" y="968" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#6b7280" text-anchor="start" font-weight="normal">MCU→芯片</text>
+<text x="450" y="968" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="normal">PB5</text>
+<text x="600" y="968" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal">—</text>
+<text x="840" y="968" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#555" text-anchor="start" font-weight="normal">10k 上拉到 5V（上电防误写）</text>
+<rect x="40" y="982" width="1240" height="42" fill="#f6f7fb"/>
+<text x="58" y="1010" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="18" fill="#111" text-anchor="start" font-weight="bold">21</text>
+<text x="140" y="1010" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f5fd0" text-anchor="start" font-weight="bold">A10</text>
+<text x="330" y="1010" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#6b7280" text-anchor="start" font-weight="normal">MCU→芯片</text>
+<text x="450" y="1010" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="normal">PB2</text>
+<text x="600" y="1010" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal">—</text>
+<text x="840" y="1010" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#555" text-anchor="start" font-weight="normal"></text>
+<text x="58" y="1052" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="18" fill="#111" text-anchor="start" font-weight="bold">22</text>
+<text x="140" y="1052" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#c0392b" text-anchor="start" font-weight="bold">G (/OE)</text>
+<text x="330" y="1052" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#6b7280" text-anchor="start" font-weight="normal">MCU→芯片</text>
+<text x="450" y="1052" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="normal">PB6</text>
+<text x="600" y="1052" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal">—</text>
+<text x="840" y="1052" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#555" text-anchor="start" font-weight="normal">10k 上拉到 5V</text>
+<rect x="40" y="1066" width="1240" height="42" fill="#f6f7fb"/>
+<text x="58" y="1094" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="18" fill="#111" text-anchor="start" font-weight="bold">23</text>
+<text x="140" y="1094" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f5fd0" text-anchor="start" font-weight="bold">A11</text>
+<text x="330" y="1094" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#6b7280" text-anchor="start" font-weight="normal">MCU→芯片</text>
+<text x="450" y="1094" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="normal">PB3</text>
+<text x="600" y="1094" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal">—</text>
+<text x="840" y="1094" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#555" text-anchor="start" font-weight="normal">PB3/PB4 需关 JTAG</text>
+<text x="58" y="1136" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="18" fill="#111" text-anchor="start" font-weight="bold">24</text>
+<text x="140" y="1136" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f5fd0" text-anchor="start" font-weight="bold">A9</text>
+<text x="330" y="1136" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#6b7280" text-anchor="start" font-weight="normal">MCU→芯片</text>
+<text x="450" y="1136" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="normal">PB1</text>
+<text x="600" y="1136" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal">—</text>
+<text x="840" y="1136" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#555" text-anchor="start" font-weight="normal"></text>
+<rect x="40" y="1150" width="1240" height="42" fill="#f6f7fb"/>
+<text x="58" y="1178" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="18" fill="#111" text-anchor="start" font-weight="bold">25</text>
+<text x="140" y="1178" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f5fd0" text-anchor="start" font-weight="bold">A8</text>
+<text x="330" y="1178" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#6b7280" text-anchor="start" font-weight="normal">MCU→芯片</text>
+<text x="450" y="1178" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="normal">PB0</text>
+<text x="600" y="1178" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal">—</text>
+<text x="840" y="1178" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#555" text-anchor="start" font-weight="normal"></text>
+<text x="58" y="1220" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="18" fill="#111" text-anchor="start" font-weight="bold">26</text>
+<text x="140" y="1220" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111111" text-anchor="start" font-weight="bold">E2 (CE2)</text>
+<text x="330" y="1220" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#6b7280" text-anchor="start" font-weight="normal">接 5V</text>
+<text x="450" y="1220" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="normal">VCC</text>
+<text x="600" y="1220" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal">—</text>
+<text x="840" y="1220" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#555" text-anchor="start" font-weight="normal">高有效片选，常接高</text>
+<rect x="40" y="1234" width="1240" height="42" fill="#f6f7fb"/>
+<text x="58" y="1262" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="18" fill="#111" text-anchor="start" font-weight="bold">27</text>
+<text x="140" y="1262" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#c0392b" text-anchor="start" font-weight="bold">W (/WE)</text>
+<text x="330" y="1262" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#6b7280" text-anchor="start" font-weight="normal">MCU→芯片</text>
+<text x="450" y="1262" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="normal">PB7</text>
+<text x="600" y="1262" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal">—</text>
+<text x="840" y="1262" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#555" text-anchor="start" font-weight="normal">10k 上拉到 5V（上电防误写）</text>
+<text x="58" y="1304" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="18" fill="#111" text-anchor="start" font-weight="bold">28</text>
+<text x="140" y="1304" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111111" text-anchor="start" font-weight="bold">VCC</text>
+<text x="330" y="1304" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#6b7280" text-anchor="start" font-weight="normal">5V</text>
+<text x="450" y="1304" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="normal">5V</text>
+<text x="600" y="1304" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#555" text-anchor="start" font-weight="normal">—</text>
+<text x="840" y="1304" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#555" text-anchor="start" font-weight="normal">USB 5V，勿串肖特基</text>
+<rect x="40" y="1376" width="600" height="150" fill="#f3f8f4" stroke="#12864a" stroke-width="2" rx="8"/>
+<text x="58" y="1406" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#12864a" text-anchor="start" font-weight="bold">74LVC245A  (SOP-20) 引脚</text>
+<text x="58" y="1434" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#111" text-anchor="start" font-weight="normal">1 DIR   20 VCC   19 /OE   10 GND</text>
+<text x="58" y="1458" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#111" text-anchor="start" font-weight="normal">A1~A8 = 脚 2~9      → 接 PB8~PB15</text>
+<text x="58" y="1482" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#111" text-anchor="start" font-weight="normal">B1~B8 = 脚 18~11（倒序） → 接 DQ0~DQ7</text>
+<text x="58" y="1508" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#6b7280" text-anchor="start" font-weight="normal">DIR 高=写入（A→B），低=读出（B→A）</text>
+<rect x="660" y="1376" width="620" height="150" fill="#f7f4fb" stroke="#6a3fa0" stroke-width="2" rx="8"/>
+<text x="678" y="1406" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#6a3fa0" text-anchor="start" font-weight="bold">CH340N  (SOP-8) 引脚</text>
+<text x="678" y="1434" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#111" text-anchor="start" font-weight="normal">1 UD+   2 UD-   3 GND   4 RTS#（悬空）</text>
+<text x="678" y="1458" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#111" text-anchor="start" font-weight="normal">5 VCC=5V   6 TXD→PA10   7 RXD←PA9</text>
+<text x="678" y="1482" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#111" text-anchor="start" font-weight="normal">8 V3 ─ 0.1µF ─ GND（内部 3.3V，IO 电平跟随）</text>
+<text x="678" y="1508" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#6b7280" text-anchor="start" font-weight="normal">USB D+/D- 直连，不加串联电阻</text>
+</svg>

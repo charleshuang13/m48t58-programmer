@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.spec
+
+# PlatformIO
+.pio/
+firmware/.pio/
+
+# 测试截图 / 临时产物
+ui_*.png
+geom_check.py
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 数据备份
+*.bin
+!hardware/*.bin
