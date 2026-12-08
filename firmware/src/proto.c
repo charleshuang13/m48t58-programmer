@@ -7,6 +7,9 @@
 extern UART_HandleTypeDef huart1;
 extern volatile uint32_t  ft_count;
 
+void led_err_on(uint8_t on);
+void led_err_blink(uint32_t ms);
+
 /* ---- 接收状态机 ---- */
 static uint8_t  rx_state;
 static uint8_t  rx_len;
@@ -120,6 +123,7 @@ static void send_rsp(uint8_t cmd, const uint8_t *payload, uint8_t len)
 static void send_err(uint8_t code)
 {
     uint8_t p = code;
+    led_err_blink(600);
     send_rsp(RSP_ERR, &p, 1);
 }
 

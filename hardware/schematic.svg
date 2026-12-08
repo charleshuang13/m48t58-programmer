@@ -48,6 +48,15 @@
 <text x="76" y="842" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="13" fill="#6b7280" text-anchor="start" font-weight="normal">   （FT 开漏，上拉必须）</text>
 <text x="76" y="874" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#111" text-anchor="start" font-weight="normal">C3  100µF + C4 0.1µF</text>
 <text x="76" y="898" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="13" fill="#6b7280" text-anchor="start" font-weight="normal">   贴着 ZIF 座放</text>
+<rect x="60" y="930" width="250" height="200" fill="#f4fbf5" stroke="#1a7f37" stroke-width="2" rx="8"/>
+<text x="76" y="960" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1a7f37" text-anchor="start" font-weight="bold">指示灯</text>
+<line x1="74" y1="970" x2="296" y2="970" stroke="#1a7f37" stroke-width="1" stroke-linecap="round"/>
+<text x="76" y="1000" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#111" text-anchor="start" font-weight="normal">D1  绿 · 电源</text>
+<text x="76" y="1022" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">5V ─ R8 1k ─ LED ─ GND（常亮）</text>
+<text x="76" y="1052" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#111" text-anchor="start" font-weight="normal">D2  红 · 状态</text>
+<text x="76" y="1074" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">3.3V ─ R17 1k ─ LED ─ PA15</text>
+<text x="76" y="1096" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">低电平点亮；无芯片/出错时亮</text>
+<text x="76" y="1118" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">心跳灯用核心板自带 PC13（1Hz）</text>
 <rect x="630" y="150" width="380" height="1010" fill="#ffffff" stroke="#243b55" stroke-width="2.5" rx="10"/>
 <rect x="630" y="150" width="380" height="44" fill="#243b55" rx="10"/>
 <rect x="630" y="180" width="380" height="14" fill="#243b55"/>
@@ -129,7 +138,10 @@
 <text x="830" y="878" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#111" text-anchor="start" font-weight="normal">PA12</text>
 <text x="914" y="878" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#12864a" text-anchor="start" font-weight="normal">→</text>
 <text x="934" y="878" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#12864a" text-anchor="start" font-weight="normal">245 /OE</text>
-<text x="830" y="924" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">* PB3/PB4 需关 JTAG（SWJ_NOJTAG）</text>
+<text x="830" y="908" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#111" text-anchor="start" font-weight="normal">PA15</text>
+<text x="914" y="908" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#c0392b" text-anchor="start" font-weight="normal">→</text>
+<text x="934" y="908" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="15" fill="#c0392b" text-anchor="start" font-weight="normal">错误灯 D2</text>
+<text x="830" y="954" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">* PB3/PB4 需关 JTAG（SWJ_NOJTAG）</text>
 <line x1="1010" y1="230" x2="1330" y2="230" stroke="#1f5fd0" stroke-width="2.2" stroke-linecap="round"/>
 <rect x="1167.0" y="213" width="22.12" height="18" fill="#ffffff" rx="2"/>
 <text x="1170.0" y="224" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f5fd0" text-anchor="middle" font-weight="bold">A0</text>

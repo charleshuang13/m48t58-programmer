@@ -7,7 +7,12 @@ UART_HandleTypeDef huart1;
 
 volatile uint32_t ft_count;
 
-static uint8_t rx_byte;
+static uint8_t  rx_byte;
+static uint32_t err_off_tick;
+
+void led_err_on(uint8_t on);
+void led_err_blink(uint32_t ms);
+void led_err_task(void);
 
 
 static void SystemClock_Config(void);
@@ -26,18 +31,52 @@ int main(void)
     proto_init();
     bus_idle();
 
+    /* 上电自检：没插芯片或者芯片坏了，红灯常亮 */
+    if (!chip_present()) {
+        led_err_on(1);
+    }
+
     HAL_UART_Receive_IT(&huart1, &rx_byte, 1);
 
     {
         uint32_t t = HAL_GetTick();
         while (1) {
             proto_poll();
+            led_err_task();
 
             if (HAL_GetTick() - t >= 500u) {
                 t = HAL_GetTick();
-                HAL_GPIO_TogglePin(LED_PORT, LED_PIN);
+                HAL_GPIO_TogglePin(LED_PORT, LED_PIN);   /* 心跳 1Hz */
             }
         }
+    }
+}
+
+
+/* ---- 错误指示灯：常亮 / 定时闪一下 ---- */
+void led_err_on(uint8_t on)
+{
+    if (on) {
+        ERR_LED_PORT->BRR = ERR_LED_PIN;       /* 低 = 亮 */
+        err_off_tick = 0;
+    } else {
+        ERR_LED_PORT->BSRR = ERR_LED_PIN;
+        err_off_tick = 0;
+    }
+}
+
+void led_err_blink(uint32_t ms)
+{
+    ERR_LED_PORT->BRR = ERR_LED_PIN;
+    err_off_tick = HAL_GetTick() + ms;
+    if (err_off_tick == 0) err_off_tick = 1;
+}
+
+void led_err_task(void)
+{
+    if (err_off_tick && (int32_t)(HAL_GetTick() - err_off_tick) >= 0) {
+        ERR_LED_PORT->BSRR = ERR_LED_PIN;
+        err_off_tick = 0;
     }
 }
 
@@ -101,6 +140,14 @@ static void GPIO_Init(void)
 
     /* PB3/PB4 是 JTDO / NJTRST，当普通 IO 用必须关 JTAG，保留 SWD */
     __HAL_AFIO_REMAP_SWJ_NOJTAG();
+
+    /* PA15 = 错误指示灯，默认灭（高） */
+    GPIOA->BSRR = ERR_LED_PIN;
+    g.Pin   = ERR_LED_PIN;
+    g.Mode  = GPIO_MODE_OUTPUT_PP;
+    g.Pull  = GPIO_NOPULL;
+    g.Speed = GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(ERR_LED_PORT, &g);
 
     /* PA8 = FT 输入，上升沿中断计数 */
     g.Pin  = FT_PIN;

@@ -49,7 +49,10 @@
 #define FT_PIN         GPIO_PIN_8
 
 #define LED_PORT       GPIOC
-#define LED_PIN        GPIO_PIN_13
+#define LED_PIN        GPIO_PIN_13   /* 核心板自带的心跳灯，低电平点亮 */
+
+#define ERR_LED_PORT   GPIOA
+#define ERR_LED_PIN    GPIO_PIN_15   /* 板载红色指示灯：无芯片 / 出错 时常亮 */
 
 #define MEM_SIZE       8192u
 #define M48_RTC_BASE   0x1FF8u   /* 名字别叫 RTC_BASE，会和 CMSIS 的宏撞 */

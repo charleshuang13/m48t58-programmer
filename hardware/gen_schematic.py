@@ -111,6 +111,18 @@ text(PX + 16, PY + 182, "   （FT 开漏，上拉必须）", 13, C_GRAY)
 text(PX + 16, PY + 214, "C3  100µF + C4 0.1µF", 15, "#111")
 text(PX + 16, PY + 238, "   贴着 ZIF 座放", 13, C_GRAY)
 
+# ---- 指示灯 ----
+LX2, LY2, LW2, LH2 = 60, 930, 250, 200
+rect(LX2, LY2, LW2, LH2, "#f4fbf5", "#1a7f37", 2, 8)
+text(LX2 + 16, LY2 + 30, "指示灯", 17, "#1a7f37", "start", "bold")
+line(LX2 + 14, LY2 + 40, LX2 + LW2 - 14, LY2 + 40, "#1a7f37", 1)
+text(LX2 + 16, LY2 + 70, "D1  绿 · 电源", 15, "#111")
+text(LX2 + 16, LY2 + 92, "5V ─ R8 1k ─ LED ─ GND（常亮）", 12, C_GRAY)
+text(LX2 + 16, LY2 + 122, "D2  红 · 状态", 15, "#111")
+text(LX2 + 16, LY2 + 144, "3.3V ─ R17 1k ─ LED ─ PA15", 12, C_GRAY)
+text(LX2 + 16, LY2 + 166, "低电平点亮；无芯片/出错时亮", 12, C_GRAY)
+text(LX2 + 16, LY2 + 188, "心跳灯用核心板自带 PC13（1Hz）", 12, C_GRAY)
+
 # ═════════════════ 4. 主控 ═════════════════
 UX, UY, UW, UH = 630, 150, 380, 1010
 module(UX, UY, UW, UH, "主控 GD32F103C8T6  (LQFP48)", "#243b55")
@@ -144,6 +156,7 @@ gpio_rows = [
     ("PB5", "E1", C_CTRL), ("PB6", "G", C_CTRL), ("PB7", "W", C_CTRL),
     ("PB8~PB15", "DQ0~DQ7", C_DATA), ("PA8", "FT 输入", C_FT),
     ("PA11", "245 DIR", C_DATA), ("PA12", "245 /OE", C_DATA),
+    ("PA15", "错误灯 D2", C_CTRL),
 ]
 yy = UY + 158
 for a, b, c in gpio_rows:
