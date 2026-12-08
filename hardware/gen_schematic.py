@@ -82,8 +82,8 @@ t = MX + 16
 text(t, MY + 80, "J1  Type-C 16P 母座", 16, "#111", "start", "bold")
 text(t, MY + 108, "电源链路", 14, "#111", "start", "bold")
 text(t, MY + 130, "VBUS → F1 500mA", 13, "#111")
-text(t, MY + 150, "     → K1 自锁开关", 13, C_CTRL)
-text(t, MY + 170, "     → Q1 AO3401 → 5V", 13, "#111")
+text(t, MY + 150, "     → Q1 AO3401 → 5V", 13, "#111")
+text(t, MY + 170, "（K1 只切芯片 VCC，见右侧 J2）", 11, C_CTRL)
 text(t, MY + 208, "CC1 ─ 5.1k ─ GND", 14, "#111")
 text(t, MY + 232, "CC2 ─ 5.1k ─ GND", 14, "#111")
 text(t, MY + 270, "D+ ──→ CH340N UD+", 14, C_UART)
@@ -227,7 +227,7 @@ zif_left = [
     (13, "DQ2", C_DATA), (14, "VSS", C_PWR),
 ]
 zif_right = [
-    (28, "VCC", C_PWR), (27, "W (/WE)", C_CTRL), (26, "E2 → 5V 常高", C_PWR),
+    (28, "VCC ← K1 ← 5V", C_PWR), (27, "W (/WE)", C_CTRL), (26, "E2 ← K1 常高", C_PWR),
     (25, "A8", C_ADDR), (24, "A9", C_ADDR), (23, "A11", C_ADDR), (22, "G (/OE)", C_CTRL),
     (21, "A10", C_ADDR), (20, "E1 (/CE)", C_CTRL), (19, "DQ7", C_DATA), (18, "DQ6", C_DATA),
     (17, "DQ5", C_DATA), (16, "DQ4", C_DATA), (15, "DQ3", C_DATA),

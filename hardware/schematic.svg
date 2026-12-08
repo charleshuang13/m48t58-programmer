@@ -19,8 +19,8 @@
 <text x="76" y="266" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="16" fill="#111" text-anchor="start" font-weight="bold">J1  Type-C 16P 母座</text>
 <text x="76" y="294" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#111" text-anchor="start" font-weight="bold">电源链路</text>
 <text x="76" y="316" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="13" fill="#111" text-anchor="start" font-weight="normal">VBUS → F1 500mA</text>
-<text x="76" y="336" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="13" fill="#c0392b" text-anchor="start" font-weight="normal">     → K1 自锁开关</text>
-<text x="76" y="356" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="13" fill="#111" text-anchor="start" font-weight="normal">     → Q1 AO3401 → 5V</text>
+<text x="76" y="336" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="13" fill="#111" text-anchor="start" font-weight="normal">     → Q1 AO3401 → 5V</text>
+<text x="76" y="356" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="11" fill="#c0392b" text-anchor="start" font-weight="normal">（K1 只切芯片 VCC，见右侧 J2）</text>
 <text x="76" y="394" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#111" text-anchor="start" font-weight="normal">CC1 ─ 5.1k ─ GND</text>
 <text x="76" y="418" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#111" text-anchor="start" font-weight="normal">CC2 ─ 5.1k ─ GND</text>
 <text x="76" y="456" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="14" fill="#6a3fa0" text-anchor="start" font-weight="normal">D+ ──→ CH340N UD+</text>
@@ -262,7 +262,7 @@
 <text x="1352" y="330" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="bold">1</text>
 <text x="1394" y="330" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="16" fill="#e07b1a" text-anchor="start" font-weight="normal">FT</text>
 <text x="1548" y="330" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="bold">28</text>
-<text x="1590" y="330" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="16" fill="#111111" text-anchor="start" font-weight="normal">VCC</text>
+<text x="1590" y="330" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="16" fill="#111111" text-anchor="start" font-weight="normal">VCC ← K1 ← 5V</text>
 <text x="1352" y="390" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="bold">2</text>
 <text x="1394" y="390" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="16" fill="#1f5fd0" text-anchor="start" font-weight="normal">A12</text>
 <text x="1548" y="390" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="bold">27</text>
@@ -270,7 +270,7 @@
 <text x="1352" y="450" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="bold">3</text>
 <text x="1394" y="450" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="16" fill="#1f5fd0" text-anchor="start" font-weight="normal">A7</text>
 <text x="1548" y="450" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="bold">26</text>
-<text x="1590" y="450" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="16" fill="#111111" text-anchor="start" font-weight="normal">E2 → 5V 常高</text>
+<text x="1590" y="450" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="16" fill="#111111" text-anchor="start" font-weight="normal">E2 ← K1 常高</text>
 <text x="1352" y="510" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="bold">4</text>
 <text x="1394" y="510" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="16" fill="#1f5fd0" text-anchor="start" font-weight="normal">A6</text>
 <text x="1548" y="510" font-family="'PingFang SC','Heiti SC','Microsoft YaHei',sans-serif" font-size="17" fill="#111" text-anchor="start" font-weight="bold">25</text>
