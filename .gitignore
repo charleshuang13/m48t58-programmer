@@ -23,3 +23,8 @@ desktop.ini
 # 数据备份
 *.bin
 !hardware/*.bin
+
+# 改文件前的本地备份
+*.bk-*
+*.bak
+
