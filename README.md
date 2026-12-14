@@ -4,7 +4,7 @@
 
 **状态：v1.0 已打样，实物板实测通过**（读全片 / 读写时钟 / 诊断 / 测频都跑通了，细节见 [docs/打样与实测记录.md](docs/打样与实测记录.md)）。
 
-![实物板](hardware/photos/实物图-正面.jpg)
+![实物板](hardware/photos/%E5%AE%9E%E7%89%A9%E5%9B%BE-%E6%AD%A3%E9%9D%A2.jpg)
 
 - 硬件：STM32F103C8T6（LQFP48 裸片直贴，GD32F103C8 引脚兼容可直替）+ CH340N + SN74HC245 + 28P 600mil ZIF 座
 - 固件：PlatformIO / STM32Cube HAL，串口 115200，自定义帧协议
@@ -91,7 +91,21 @@ build_win.bat           # Windows -> dist\M48T58Programmer\M48T58Programmer.exe
 cd host && ./.venv/bin/python test_protocol.py
 ```
 
-界面分三页：**数据**（读全片 / 读区间 / 写芯片 / 校验，十六进制表格）、**时钟**（读写 RTC、启停振荡、测频）、**诊断**（在位、电池、振荡、时间是否合法）。截图在 `docs/screenshots/`。
+界面分三页：**数据**（读全片 / 读区间 / 写芯片 / 校验，十六进制表格）、**时钟**（读写 RTC、启停振荡、测频）、**诊断**（在位、电池、振荡、时间是否合法）。
+
+### 界面截图（实物板实测）
+
+**数据页：读全片（8192 字节）**
+
+![数据页：读全片（8192 字节）](docs/screenshots/%E5%AE%9E%E6%B5%8B-01-%E8%AF%BB%E5%8F%96%E5%85%A8%E9%83%A8.png)
+
+**时钟页：RTC 读写 / 测频**
+
+![时钟页：RTC 读写 / 测频](docs/screenshots/%E5%AE%9E%E6%B5%8B-02-%E6%97%B6%E9%92%9F%E8%AF%BB%E5%86%99.png)
+
+**诊断页：在位 / 电池 / 振荡**
+
+![诊断页：在位 / 电池 / 振荡](docs/screenshots/%E5%AE%9E%E6%B5%8B-03-%E8%AF%8A%E6%96%AD.png)
 
 ## 串口协议
 
