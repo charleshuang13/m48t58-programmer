@@ -112,7 +112,9 @@ static void send_rsp(uint8_t cmd, const uint8_t *payload, uint8_t len)
     buf[3] = cmd;
     if (len) memcpy(&buf[4], payload, len);
 
-    crc = crc16_ccitt(&buf[2], (uint16_t)(1u + len));
+    /* CRC 覆盖 长度字段(1) + cmd(1) + payload(len) = 2+len 字节。
+       原来写的是 1+len，少算 payload 最后一个字节，上位机永远校验不过。 */
+    crc = crc16_ccitt(&buf[2], (uint16_t)(2u + len));
     buf[4 + len] = (uint8_t)(crc & 0xFFu);
     buf[5 + len] = (uint8_t)(crc >> 8);
 
