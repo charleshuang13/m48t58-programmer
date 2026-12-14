@@ -24,7 +24,8 @@ CMD_CHIP_CHECK = 0x0B
 
 ERR_RSP = 0xEE
 MAX_PAYLOAD = 64
-MEM_SIZE = 8192
+MEM_SIZE = 8192        # 芯片整片：0000-1FFF
+SRAM_SIZE = 0x1FF8     # 0000-1FF7 普通 SRAM（8184 字节）；1FF8-1FFF 是时钟寄存器，不参与校验
 
 
 class ProtocolError(Exception):
@@ -99,7 +100,10 @@ class M48Device:
         buf = bytearray()
         t0 = time.time()
         while time.time() - t0 < timeout:
-            chunk = self.ser.read(256)
+            # 有数据就先把缓冲区里现成的都读走；没有才阻塞等 1 个字节（超时=ser.timeout）。
+            # 原来固定 read(256)：一帧不满 256 字节也会一直等到 ser.timeout(50ms) 才返回，
+            # 读全片 128 帧就白白多花好几秒。
+            chunk = self.ser.read(self.ser.in_waiting or 1)
             if chunk:
                 buf += chunk
             # 找帧头

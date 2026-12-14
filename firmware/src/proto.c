@@ -63,7 +63,7 @@ void proto_rx_byte(uint8_t b)
         break;
 
     case 2:
-        if (b == 0u || b > PROTO_MAX_PAYLOAD) { rx_state = 0; break; }
+        if (b == 0u || b > PROTO_MAX_LEN) { rx_state = 0; break; }
         rx_len = b;
         rx_frame[2] = b;
         rx_cnt = 0;

@@ -10,8 +10,12 @@
 
 #define PROTO_SOF1      0xAAu
 #define PROTO_SOF2      0x55u
-#define PROTO_MAX_PAYLOAD 64u
-#define PROTO_MAX_FRAME   (PROTO_MAX_PAYLOAD + 6u)
+/* 一帧的 payload 上限：写内存/校验 = 4 字节（地址+长度头）+ 64 字节数据 = 68。
+ * 原来只有 64，导致 64 字节写块的帧（LEN=69）在 proto_rx_byte 里被当成非法长度
+ * 整帧丢掉，上位机永远等不到回包 → "等待编程器响应超时"。 */
+#define PROTO_MAX_PAYLOAD 68u
+#define PROTO_MAX_LEN    (1u + PROTO_MAX_PAYLOAD)   /* LEN 字段 = 1(CMD) + payload，最大 69 */
+#define PROTO_MAX_FRAME  (PROTO_MAX_LEN + 5u)       /* 整帧缓冲 = 2(SOF) + LEN + 内容 + 2(CRC) = 74 */
 
 #define CMD_PING        0x01
 #define CMD_READ_MEM    0x02

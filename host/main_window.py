@@ -16,9 +16,10 @@ from PySide6.QtWidgets import (
 )
 
 from m48_protocol import (
-    M48Device, ProtocolError, list_serial_ports, MEM_SIZE,
+    M48Device, ProtocolError, list_serial_ports, MEM_SIZE, SRAM_SIZE,
     rtc_to_datetime, datetime_to_rtc, bcd2int, int2bcd
 )
+from register_panel import RegisterPanel
 
 IS_MAC = platform.system() == "Darwin"
 MONO = "Menlo" if IS_MAC else "Consolas"
@@ -77,11 +78,16 @@ class HexModel(QAbstractTableModel):
         self.diff_rows.clear()
         self.endResetModel()
 
-    def mark_diff(self, other: bytes):
+    def mark_diff(self, other: bytes, limit: int = MEM_SIZE):
+        """标红不一致的行。limit 之外（时钟寄存器 1FF8-1FFF）不参与比较。"""
+        limit = min(limit, MEM_SIZE)
         self.diff_rows.clear()
         for r in range(MEM_SIZE // 16):
-            a, b = self.mem[r * 16:r * 16 + 16], other[r * 16:r * 16 + 16]
-            if a != b:
+            a0 = r * 16
+            if a0 >= limit:
+                break
+            b0 = min(a0 + 16, limit)
+            if self.mem[a0:b0] != other[a0:b0]:
                 self.diff_rows.add(r)
         self.model_reset_safe()
 
@@ -218,6 +224,13 @@ class MainWindow(QMainWindow):
         self.lb_data = QLabel("等待读取")
         self.lb_data.setStyleSheet("color:#666;")
         v.addWidget(self.lb_data)
+
+        hint = QLabel(
+            "校验/比较只针对 0000–1FF7（8184 字节 SRAM）。"
+            "1FF8–1FFF 是时钟寄存器：秒/分/时每秒在变，写入要控制寄存器 W=1，"
+            "所以不参与校验。")
+        hint.setStyleSheet("color:#888;font-size:12px;")
+        v.addWidget(hint)
         return w
 
     def _tab_rtc(self):
@@ -310,12 +323,14 @@ class MainWindow(QMainWindow):
             row.addWidget(b, 1)
         v.addLayout(row)
 
+        self.reg_panel = RegisterPanel()
+        v.addWidget(self.reg_panel, 1)
+
         tip = QLabel(
             "电池监测需要先点「设置电池监测」，然后把编程器断电再插一次，\n"
             "下次上电时芯片才会重新测量电池电压。")
         tip.setStyleSheet("color:#777;font-size:13px;")
         v.addWidget(tip)
-        v.addStretch(1)
         return w
 
     # ================= 连接 =================
@@ -368,6 +383,7 @@ class MainWindow(QMainWindow):
             self.lb_conn.setText("● 未连接")
             self.lb_conn.setStyleSheet(f"color:{C_IDLE};font-weight:bold;")
             self.timer.stop()
+            self.reg_panel.set_idle()
 
     def _tick(self):
         if not self.dev.connected:
@@ -375,6 +391,7 @@ class MainWindow(QMainWindow):
         try:
             r = self.dev.read_rtc()
             self._show_rtc(r)
+            self.reg_panel.set_raw(r)
         except Exception:
             pass
 
@@ -456,13 +473,15 @@ class MainWindow(QMainWindow):
         try:
             cb = self._progress_cb(MEM_SIZE)
             self.dev.write_mem(0, payload, cb)
-            diff = self.dev.verify(0, payload, cb)
+            cb = self._progress_cb(SRAM_SIZE)
+            diff = self.dev.verify(0, payload[:SRAM_SIZE], cb)
         except Exception as e:
             QMessageBox.critical(self, "写入失败", str(e))
             return
 
         if diff == 0:
-            self.lb_data.setText("写入完成，校验通过（0 字节不一致）")
+            self.lb_data.setText(
+                "写入完成，校验通过（0000–1FF7 共 8184 字节一致；时钟寄存器不参与校验）")
             self.statusBar().showMessage("写入并校验成功")
         else:
             QMessageBox.critical(self, "校验失败",
@@ -474,17 +493,19 @@ class MainWindow(QMainWindow):
             return
         payload = bytes(self.model.mem)
         try:
-            cb = self._progress_cb(MEM_SIZE)
-            diff = self.dev.verify(0, payload, cb)
-            actual = self.dev.read_mem(0, MEM_SIZE, cb)
+            cb = self._progress_cb(SRAM_SIZE)
+            diff = self.dev.verify(0, payload[:SRAM_SIZE], cb)
+            actual = self.dev.read_mem(0, SRAM_SIZE, cb)
         except Exception as e:
             QMessageBox.critical(self, "校验失败", str(e))
             return
-        self.model.mark_diff(actual)
+        self.model.mark_diff(actual, SRAM_SIZE)
         if diff == 0:
-            self.lb_data.setText("校验通过：芯片内容和当前数据完全一致")
+            self.lb_data.setText(
+                "校验通过：0000–1FF7 共 8184 字节一致（时钟寄存器 1FF8–1FFF 不参与校验）")
         else:
-            self.lb_data.setText(f"校验不一致：{diff} 个字节，差异行已标红")
+            self.lb_data.setText(
+                f"校验不一致：{diff} 个字节，差异行已标红（范围 0000–1FF7）")
 
     def _ensure_backup(self):
         if self.backup_path and os.path.exists(self.backup_path):
@@ -555,9 +576,10 @@ class MainWindow(QMainWindow):
             return
         if len(other) < MEM_SIZE:
             other = other + b"\xFF" * (MEM_SIZE - len(other))
-        self.model.mark_diff(other[:MEM_SIZE])
+        self.model.mark_diff(other[:MEM_SIZE], SRAM_SIZE)
         n = len(self.model.diff_rows) * 16
-        self.lb_data.setText(f"与 {os.path.basename(fn)} 比较：{len(self.model.diff_rows)} 行不同")
+        self.lb_data.setText(
+            f"与 {os.path.basename(fn)} 比较（只比 0000–1FF7）：{len(self.model.diff_rows)} 行不同")
 
     # ---------- Intel HEX ----------
     @staticmethod
@@ -700,6 +722,10 @@ class MainWindow(QMainWindow):
         except Exception as e:
             self.statusBar().showMessage(f"状态读取失败: {e}")
             return
+        try:
+            self.reg_panel.set_raw(self.dev.read_rtc())
+        except Exception:
+            self.reg_panel.set_idle()
         self._set_diag("present", "在位" if s["present"] else "未检测到",
                        C_OK if s["present"] else C_ERR)
         if s["batt_low"]:

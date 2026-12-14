@@ -16,9 +16,15 @@ from m48_protocol import (M48Device, crc16_ccitt, SOF1, SOF2, MEM_SIZE,
                           CMD_SET_STOP, CMD_SET_BLE, CMD_VERIFY, CMD_CHIP_CHECK)
 
 
+# 固件 include/proto.h 的 PROTO_MAX_LEN：CMD(1) + payload(68) = 69。
+# 超长帧固件会直接丢掉、不回包（正是 64 字节写块 LEN=69 曾在上位机里超时的原因）。
+FIRMWARE_MAX_LEN = 69
+
+
 class FakeFirmware:
     def __init__(self, mem: bytes):
         self.mem = bytearray(mem)
+        self.max_len_seen = 0
         self.master, self.slave = os.openpty()
         self.path = os.ttyname(self.slave)
         self.running = True
@@ -66,6 +72,10 @@ class FakeFirmware:
                 if crc16_ccitt(body) != crc:
                     self._w(0xEE, b"\x05")
                     continue
+                # 模拟固件 proto.c 的长度检查：LEN 超限整帧丢弃，不回任何包
+                if ln == 0 or ln > FIRMWARE_MAX_LEN:
+                    continue
+                self.max_len_seen = max(self.max_len_seen, ln)
                 self._handle(cmd, p)
 
     def _handle(self, cmd, p):
@@ -162,6 +172,10 @@ def main():
 
         dev.set_ble()
         check("电池监测命令", True)
+
+        check("写/校验帧长不超固件上限",
+              fw.max_len_seen <= FIRMWARE_MAX_LEN,
+              f"最大 LEN={fw.max_len_seen}（上限 {FIRMWARE_MAX_LEN}）")
 
     except Exception as e:
         fail += 1

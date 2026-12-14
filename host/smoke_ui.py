@@ -40,6 +40,8 @@ w._set_diag("batt", "正常", C_OK)
 w._set_diag("osc", "运行中", C_OK)
 w._set_diag("bcd", "有效", C_OK)
 w._set_diag("ft", "512 Hz", C_OK)
+w.reg_panel.set_raw({"ctrl": 0x00, "sec": 0x27, "min": 0x35, "hour": 0x14,
+                     "day": 0x02, "date": 0x08, "month": 0x12, "year": 0x26})
 app.processEvents()
 w.grab().save("ui_diag.png")
 print("ui_diag.png")
