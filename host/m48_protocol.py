@@ -21,11 +21,52 @@ CMD_SET_STOP   = 0x08
 CMD_SET_BLE    = 0x09
 CMD_VERIFY     = 0x0A
 CMD_CHIP_CHECK = 0x0B
+CMD_FT_PRECISE = 0x0C
+CMD_SET_CAL    = 0x0D
+CMD_REBOOT_BOOT = 0x0E
+
+# 串口升级 bootloader 专用命令（只有 boot 模式才认）
+BCMD_INFO   = 0x20
+BCMD_ERASE  = 0x21
+BCMD_WRITE  = 0x22
+BCMD_FINISH = 0x23
+APP_BASE    = 0x08004000     # app 链接地址（前 16KB 是 bootloader）
+APP_MAX_SIZE = 48 * 1024
+BOOT_TAG    = "M48T58-BOOT"
 
 ERR_RSP = 0xEE
 MAX_PAYLOAD = 64
 MEM_SIZE = 8192        # 芯片整片：0000-1FFF
 SRAM_SIZE = 0x1FF8     # 0000-1FF7 普通 SRAM（8184 字节）；1FF8-1FFF 是时钟寄存器，不参与校验
+
+# M48T58 datasheet 6.4：每步校准的修正量（ppm）
+CAL_PPM_NEG = 2.034    # S=0 负校准：每步把时钟调慢 2.034 ppm
+CAL_PPM_POS = 4.068    # S=1 正校准：每步把时钟调快 4.068 ppm
+
+
+def calibration_for_hz(hz: float) -> dict:
+    """按测得的 FT 频率（标称 512Hz）算校准值。
+
+    hz > 512（晶振偏快，时钟走快）→ 负校准（S=0），每步 -2.034 ppm；
+    hz < 512（偏慢）→ 正校准（S=1），每步 +4.068 ppm。
+    （datasheet 例子：512.01024Hz = +20ppm → 负校准 10 步。）
+    返回 {'ppm','sign','steps','applied_ppm','residual_ppm'}；hz<=0 返回 None。
+    """
+    if not hz or hz <= 0:
+        return None
+    ppm = (hz - 512.0) / 512.0 * 1e6
+    if ppm > 0:
+        sign = 0
+        steps = min(31, int(round(ppm / CAL_PPM_NEG)))
+        applied = -steps * CAL_PPM_NEG
+    else:
+        sign = 1
+        steps = min(31, int(round(-ppm / CAL_PPM_POS)))
+        applied = steps * CAL_PPM_POS
+    return {
+        "ppm": ppm, "sign": sign, "steps": steps,
+        "applied_ppm": applied, "residual_ppm": ppm + applied,
+    }
 
 
 class ProtocolError(Exception):
@@ -243,6 +284,139 @@ class M48Device:
     def set_ble(self):
         self._cmd(CMD_SET_BLE)
 
+    def ft_precise(self, timeout: float = 4.0) -> dict:
+        """高精度测频（固件用 TIM2 1MHz 时基数 512 个 FT 边沿，≈1 秒）。
+        返回 {'us','edges','hz','ppm'}；hz=0 表示没信号。"""
+        _, p = self._cmd(CMD_FT_PRECISE, timeout=timeout)
+        if len(p) < 6:
+            raise ProtocolError("高精度测频返回长度不对（要新版固件 1.1.0+）")
+        us = int.from_bytes(p[0:4], "little")
+        edges = int.from_bytes(p[4:6], "little")
+        hz = (edges * 1_000_000.0 / us) if us else 0.0
+        return {"us": us, "edges": edges, "hz": hz,
+                "ppm": ((hz - 512.0) / 512.0 * 1e6) if hz else None}
+
+    def set_cal(self, sign: int, value: int) -> int:
+        """写校准位（1FF8 D5=S 符号，D4-D0=校准值 0-31），返回读回的控制字节低 6 位。"""
+        v = ((1 if sign else 0) << 5) | (int(value) & 0x1F)
+        _, p = self._cmd(CMD_SET_CAL, bytes([v]))
+        return p[0] if p else v
+
+    def reboot_boot(self):
+        """让 app 写 BKP 标记并软复位，进 bootloader。设备会重启，串口输出会变。"""
+        self._cmd(CMD_REBOOT_BOOT, timeout=2.0)
+
+    # ---------- 串口升级（bootloader 模式） ----------
+    def boot_info(self) -> dict:
+        _, p = self._cmd(BCMD_INFO)
+        if len(p) < 8:
+            raise ProtocolError("bootloader INFO 返回长度不对")
+        return {
+            "base": int.from_bytes(p[0:4], "little"),
+            "size": int.from_bytes(p[4:8], "little"),
+            "version": p[8:].decode("ascii", "replace"),
+        }
+
+    def boot_erase(self):
+        self._cmd(BCMD_ERASE, timeout=10.0)
+
+    def boot_write(self, offset: int, data: bytes):
+        if len(data) > 64:
+            raise ProtocolError("boot_write 块不能超过 64 字节")
+        self._cmd(BCMD_WRITE, struct.pack("<I", offset) + data, timeout=2.0)
+
+    def boot_finish(self, length: int, crc: int):
+        self._cmd(BCMD_FINISH, struct.pack("<II", length, crc & 0xFFFFFFFF), timeout=8.0)
+
+    def upgrade_firmware(self, image: bytes, progress=None, log=None) -> str:
+        """串口升级 app 固件：重启进 bootloader → 擦除 → 分块写 → CRC 校验 → 跳回 app。
+        image = firmware.bin（app 部分，链接在 0x08004000，不含 bootloader）。
+        返回升级后 app 的版本串。progress(值, 最大值)；log(str)。"""
+        import zlib
+        if not image:
+            raise ProtocolError("固件文件是空的")
+        if len(image) > APP_MAX_SIZE:
+            raise ProtocolError(f"固件 {len(image)} 字节超过 app 区上限 {APP_MAX_SIZE}")
+        if log:
+            log("让设备重启进入 bootloader…")
+        # 如果上次升级中断、设备已经停在 bootloader，就不需要再重启（bootloader 不认
+        # CMD_REBOOT_BOOT，会回 0xFF 导致升级永远失败）
+        already_boot = False
+        try:
+            v0, _ = self.ping()
+            already_boot = BOOT_TAG in v0
+        except ProtocolError:
+            pass
+        if already_boot:
+            if log:
+                log("设备已在 bootloader，直接继续")
+        else:
+            self.reboot_boot()
+            time.sleep(0.5)
+        try:
+            self.ser.reset_input_buffer()
+        except Exception:
+            pass
+
+        ver = None
+        for _ in range(12):
+            try:
+                ver, _size = self.ping()
+                break
+            except ProtocolError:
+                time.sleep(0.15)
+        if not ver or BOOT_TAG not in ver:
+            raise ProtocolError(
+                f"设备没有进入 bootloader（应答：{ver!r}）。\n"
+                "如果固件还是老的 1.0.0，需要先用 ST-Link 烧一次 bootloader + app（见 firmware/burn_all.sh）")
+        if log:
+            log(f"bootloader 就绪：{ver}")
+        info = self.boot_info()
+        if log:
+            log(f"app 区 0x{info['base']:08X}，大小 {info['size']} 字节")
+        if len(image) > info["size"]:
+            raise ProtocolError(f"固件 {len(image)} 字节放不进 app 区（{info['size']}）")
+
+        if log:
+            log("擦除 app 区…")
+        self.boot_erase()
+
+        total = len(image)
+        step = 0
+        if log:
+            log(f"写入 {total} 字节…")
+        while step < total:
+            blk = image[step:step + 64]
+            if len(blk) % 2 == 1:
+                blk = blk + b"\xFF"          # 半字对齐（bootloader 支持奇长度，这里保险）
+            self.boot_write(step, blk)
+            step += 64
+            if progress:
+                progress(min(step, total), total)
+
+        crc = zlib.crc32(image) & 0xFFFFFFFF
+        if log:
+            log(f"校验 CRC32 0x{crc:08X}…")
+        self.boot_finish(total, crc)
+        time.sleep(0.6)
+        try:
+            self.ser.reset_input_buffer()
+        except Exception:
+            pass
+
+        for _ in range(15):
+            try:
+                ver2, _ = self.ping()
+                if BOOT_TAG not in ver2:
+                    if log:
+                        log(f"app 已启动：{ver2}")
+                    return ver2
+            except ProtocolError:
+                pass
+            time.sleep(0.2)
+        raise ProtocolError("固件写完了但 app 没响应（CRC 不过或固件链接地址不对）；"
+                            "设备应停在 bootloader，可重新升级或用 ST-Link 救")
+
 
 # ---------- BCD 工具 ----------
 def bcd2int(v: int) -> int:
@@ -254,14 +428,16 @@ def int2bcd(n: int) -> int:
 
 
 def rtc_to_datetime(r: dict):
+    """8 个时钟寄存器 → datetime。高位控制位先掩掉（ST/FT/CEB/CB/BLE/BL），
+    这样停振（ST=1）的芯片也能解出停住时的时刻。"""
     import datetime
     try:
-        year = 2000 + bcd2int(r["year"])
-        month = bcd2int(r["month"])
-        date = bcd2int(r["date"])
-        hour = bcd2int(r["hour"])
-        minute = bcd2int(r["min"])
-        sec = bcd2int(r["sec"])
+        year = 2000 + bcd2int(r["year"] & 0xFF)
+        month = bcd2int(r["month"] & 0x1F)
+        date = bcd2int(r["date"] & 0x3F)
+        hour = bcd2int(r["hour"] & 0x3F)
+        minute = bcd2int(r["min"] & 0x7F)
+        sec = bcd2int(r["sec"] & 0x7F)
         return datetime.datetime(year, month, date, hour, minute, sec)
     except Exception:
         return None

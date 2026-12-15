@@ -26,6 +26,10 @@ void    rtc_stop(void);
 void    rtc_ft_enable(uint8_t on);
 void    rtc_set_ble(void);
 uint8_t rtc_flag_bl(void);
+uint8_t rtc_get_cal(void);            /* 控制寄存器低 6 位：S<<5 | cal(5bit) */
+void    rtc_set_cal(uint8_t v6);      /* 只改 S 位和 5 位校准值，W/R 保持 0 */
+
+uint32_t ft_measure_precise(uint16_t edges, uint16_t *out_edges);  /* 1MHz 时基，返回用时 µs */
 
 int     chip_present(void);
 uint8_t rtc_bcd_valid(const rtc_t *r);

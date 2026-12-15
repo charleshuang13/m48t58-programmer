@@ -20,6 +20,17 @@ static volatile uint8_t frame_ready;
 /* ---- 最近一次测频结果（GET_STATUS 直接给，不阻塞） ---- */
 static uint32_t ft_last_hz;
 
+/* ---- 串口升级标记：BKP_DR1（备份域寄存器，软复位不丢，断电清零） ---- */
+#define BKP_DR1_ADDR   0x40006C04u
+
+static void bkp_set_magic(uint16_t v)
+{
+    __HAL_RCC_PWR_CLK_ENABLE();
+    __HAL_RCC_BKP_CLK_ENABLE();
+    PWR->CR |= PWR_CR_DBP;      /* 允许写备份域 */
+    *(volatile uint16_t *)BKP_DR1_ADDR = v;
+}
+
 
 uint16_t crc16_ccitt(const uint8_t *data, uint16_t len)
 {
@@ -268,6 +279,40 @@ static void handle_frame(void)
         rsp[1] = rtc_bcd_valid(&r) ? 1u : 0u;
         rsp[2] = r.sec;  rsp[3] = r.min; rsp[4] = r.hour;
         send_rsp(RSP_OK(CMD_CHIP_CHECK), rsp, 5);
+        break;
+    }
+
+    case CMD_FT_PRECISE: {
+        uint16_t edges = 0;
+        uint32_t us;
+        rtc_ft_enable(1);
+        rtc_start();
+        HAL_Delay(5);              /* 等 FT 输出稳定 */
+        us = ft_measure_precise(512, &edges);   /* ≈1 秒测 512 个上升沿 */
+        rtc_ft_enable(0);          /* 测完把 FT 位清掉，别把芯片留在测频模式 */
+        rsp[0] = (uint8_t)(us & 0xFFu);
+        rsp[1] = (uint8_t)((us >> 8) & 0xFFu);
+        rsp[2] = (uint8_t)((us >> 16) & 0xFFu);
+        rsp[3] = (uint8_t)((us >> 24) & 0xFFu);
+        rsp[4] = (uint8_t)(edges & 0xFFu);
+        rsp[5] = (uint8_t)(edges >> 8);
+        send_rsp(RSP_OK(CMD_FT_PRECISE), rsp, 6);
+        break;
+    }
+
+    case CMD_SET_CAL: {
+        if (plen < 1) { send_err(1); break; }
+        rtc_set_cal((uint8_t)(p[0] & 0x3Fu));
+        rsp[0] = rtc_get_cal();
+        send_rsp(RSP_OK(CMD_SET_CAL), rsp, 1);
+        break;
+    }
+
+    case CMD_REBOOT_BOOT: {
+        send_rsp(RSP_OK(CMD_REBOOT_BOOT), 0, 0);
+        HAL_Delay(20);             /* 等串口把回包发完 */
+        bkp_set_magic(BOOT_MAGIC);
+        NVIC_SystemReset();
         break;
     }
 

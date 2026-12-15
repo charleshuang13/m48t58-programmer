@@ -14,6 +14,8 @@ firmware/.pio/
 # 测试截图 / 临时产物
 ui_*.png
 geom_check.py
+host/stability_logs/
+host/stability_hold.json
 
 # 编辑器
 .vscode/
@@ -31,3 +33,6 @@ desktop.ini
 *.bk-*
 *.bak
 
+
+# IDE
+.idea/

@@ -6,6 +6,7 @@
 UART_HandleTypeDef huart1;
 
 volatile uint32_t ft_count;
+static volatile uint32_t tim2_ovf;
 
 static uint8_t  rx_byte;
 static uint32_t err_off_tick;
@@ -18,13 +19,20 @@ void led_err_task(void);
 static void SystemClock_Config(void);
 static void GPIO_Init(void);
 static void UART_Init(void);
+static void tim2_init(void);
 
 
 int main(void)
 {
+    /* app 链接在 0x08004000（前面 16KB 是串口升级 bootloader）。
+     * Cube 的 SystemInit 在 main 之前把 VTOR 设成了 0x08000000，这里改回来，
+     * 必须在 HAL_Init（会配置并开始用 SysTick）之前。 */
+    SCB->VTOR = APP_BASE_ADDR;
+
     HAL_Init();
     SystemClock_Config();
     GPIO_Init();
+    tim2_init();
     UART_Init();
 
     bus_init();
@@ -81,6 +89,8 @@ void led_err_task(void)
 }
 
 
+/* 原来的粗测：200ms 门宽、只数上升沿 → 512Hz 下量化误差 ±0.4%（实测 510Hz）。
+ * 保留给 CMD_SET_FT 的旧响应，高精度用下面的 ft_measure_precise。 */
 uint32_t ft_measure_hz(uint16_t ms)
 {
     uint32_t t0 = HAL_GetTick();
@@ -93,6 +103,77 @@ uint32_t ft_measure_hz(uint16_t ms)
     n = ft_count;
 
     return (uint32_t)((uint64_t)n * 1000u / ms);
+}
+
+
+/* ---------------- 高精度 FT 测频：TIM2 1MHz 时基 ---------------- */
+void TIM2_IRQHandler(void)
+{
+    if (TIM2->SR & TIM_SR_UIF) {
+        TIM2->SR &= ~TIM_SR_UIF;
+        tim2_ovf++;
+    }
+}
+
+
+static void tim2_init(void)
+{
+    __HAL_RCC_TIM2_CLK_ENABLE();
+    TIM2->CR1  = 0;
+    TIM2->PSC  = 71u;            /* APB1=36MHz，TIM2CLK=72MHz，/72 = 1MHz */
+    TIM2->ARR  = 0xFFFFu;
+    TIM2->EGR  = TIM_EGR_UG;
+    TIM2->SR   = 0;
+    TIM2->DIER = TIM_DIER_UIE;   /* 65.536ms 溢出一次，ISR 里计溢出 */
+    HAL_NVIC_SetPriority(TIM2_IRQn, 4, 0);
+    HAL_NVIC_EnableIRQ(TIM2_IRQn);
+}
+
+
+static inline uint32_t tim2_now(void)
+{
+    return (tim2_ovf << 16) | (TIM2->CNT & 0xFFFFu);
+}
+
+
+/* 数 edges 个 FT 上升沿（对齐第一个沿做起点），返回用时 µs；0 = 没信号/超时。
+ * 512 个沿 ≈ 1 秒；误差主要来自 8MHz HSE 晶振与中断延迟（几个 ppm 级）。 */
+uint32_t ft_measure_precise(uint16_t edges, uint16_t *out_edges)
+{
+    uint32_t t0, t1, start;
+
+    if (out_edges) *out_edges = 0;
+    if (edges == 0) edges = 512;   /* 1 秒 */
+    if (edges > 4000) edges = 4000;
+
+    tim2_ovf  = 0;
+    TIM2->CNT = 0;
+    TIM2->SR  = 0;
+    TIM2->CR1 |= TIM_CR1_CEN;
+
+    /* 起点对齐到第一个上升沿 */
+    ft_count = 0;
+    start = HAL_GetTick();
+    while (ft_count < 1u) {
+        if (HAL_GetTick() - start > 3000u) {
+            TIM2->CR1 &= ~TIM_CR1_CEN;
+            return 0;
+        }
+    }
+    t0 = tim2_now();
+    ft_count = 0;
+    start = HAL_GetTick();
+    while (ft_count < edges) {
+        if (HAL_GetTick() - start > 6000u) {
+            TIM2->CR1 &= ~TIM_CR1_CEN;
+            return 0;
+        }
+    }
+    t1 = tim2_now();
+    TIM2->CR1 &= ~TIM_CR1_CEN;
+
+    if (out_edges) *out_edges = edges;
+    return t1 - t0;
 }
 
 

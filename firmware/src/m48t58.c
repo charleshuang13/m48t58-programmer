@@ -100,6 +100,20 @@ uint8_t rtc_flag_bl(void)
 }
 
 
+uint8_t rtc_get_cal(void)
+{
+    return (uint8_t)(bus_read(RTC_CTRL) & 0x3Fu);
+}
+
+
+void rtc_set_cal(uint8_t v6)
+{
+    /* 控制寄存器 D7=W D6=R 写 0（保持正常读写），D5=S，D4..D0=校准值。
+     * 写控制寄存器本身不需要 W=1（datasheet 6.4）。 */
+    bus_write(RTC_CTRL, (uint8_t)(v6 & 0x3Fu));
+}
+
+
 /* 各寄存器的高位不是数据，必须按 datasheet Table 11 逐位掩掉再判：
  *   sec  : D7=ST   D6-D4=10s
  *   min  :         D6-D4=10m

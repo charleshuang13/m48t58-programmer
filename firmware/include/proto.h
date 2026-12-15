@@ -28,11 +28,25 @@
 #define CMD_SET_BLE     0x09
 #define CMD_VERIFY      0x0A
 #define CMD_CHIP_CHECK  0x0B
+#define CMD_FT_PRECISE  0x0C   /* 高精度测频：返回 elapsed_us(4LE) + edges(2LE) */
+#define CMD_SET_CAL     0x0D   /* 写校准位 payload = S<<5|cal(5bit)，响应 = 读回的 ctrl 低 6 位 */
+#define CMD_REBOOT_BOOT 0x0E   /* 写 BKP 魔数并复位，进入串口升级 bootloader */
 
 #define RSP_OK(c)       ((uint8_t)((c) | 0x80u))
 #define RSP_ERR         0xEEu
 
-#define FW_VERSION      "1.0.0"
+#define FW_VERSION      "1.1.0"
+
+/* 串口升级 bootloader 专用命令（只有 bootloader 认，app 收到会回错误） */
+#define BCMD_INFO       0x20   /* → app_base(4LE) app_size(4LE) boot 版本串 */
+#define BCMD_ERASE      0x21   /* 擦除 app 区 */
+#define BCMD_WRITE      0x22   /* payload = offset(4LE) + 数据(≤64) */
+#define BCMD_FINISH     0x23   /* payload = app_len(4LE) + crc32(4LE)，校验通过后跳 app */
+
+/* Bootloader 与应用共用 RAM 之外的备份寄存器标记（BKP_DR1，软复位不丢） */
+#define BOOT_MAGIC      0xB007u
+#define APP_BASE_ADDR   0x08004000u   /* app 链接起始地址（bootloader 占前 16KB） */
+#define APP_MAX_SIZE    (48u * 1024u) /* app 区 48KB */
 
 void proto_init(void);
 void proto_rx_byte(uint8_t b);

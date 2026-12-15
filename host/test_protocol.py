@@ -13,7 +13,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from m48_protocol import (M48Device, crc16_ccitt, SOF1, SOF2, MEM_SIZE,
                           CMD_PING, CMD_READ_MEM, CMD_WRITE_MEM, CMD_READ_RTC,
                           CMD_WRITE_RTC, CMD_GET_STATUS, CMD_SET_FT,
-                          CMD_SET_STOP, CMD_SET_BLE, CMD_VERIFY, CMD_CHIP_CHECK)
+                          CMD_SET_STOP, CMD_SET_BLE, CMD_VERIFY, CMD_CHIP_CHECK,
+                          CMD_FT_PRECISE, CMD_SET_CAL, CMD_REBOOT_BOOT,
+                          BCMD_INFO, BCMD_ERASE, BCMD_WRITE, BCMD_FINISH,
+                          APP_MAX_SIZE)
 
 
 # 固件 include/proto.h 的 PROTO_MAX_LEN：CMD(1) + payload(68) = 69。
@@ -32,6 +35,10 @@ class FakeFirmware:
                     "day": 0x02, "date": 0x08, "month": 0x12, "year": 0x26}
         self.ft_hz = 512
         self.stopped = False
+        self.mode = "app"                 # "app" / "boot"
+        self.ft_us = 1_000_000            # 512 个边沿用时（默认正好 512.0000 Hz）
+        self.flash = bytearray(b"\xFF" * APP_MAX_SIZE)
+        self.app_image = None
         self.thread = threading.Thread(target=self._loop, daemon=True)
         self.thread.start()
 
@@ -79,8 +86,11 @@ class FakeFirmware:
                 self._handle(cmd, p)
 
     def _handle(self, cmd, p):
+        if self.mode == "boot":
+            return self._handle_boot(cmd, p)
+
         if cmd == CMD_PING:
-            s = b"M48T58-PGM 1.0.0"
+            s = b"M48T58-PGM 1.1.0"
             self._w(0x81, s + bytes([MEM_SIZE >> 8, MEM_SIZE & 0xFF]))
         elif cmd == CMD_READ_MEM:
             a, n = struct.unpack(">HH", p[:4])
@@ -115,6 +125,42 @@ class FakeFirmware:
             self._w(0x89)
         elif cmd == CMD_CHIP_CHECK:
             self._w(0x8B, bytes([1, 1, self.rtc["sec"], self.rtc["min"], self.rtc["hour"]]))
+        elif cmd == CMD_FT_PRECISE:
+            self._w(0x8C, struct.pack("<IH", self.ft_us, 512))
+        elif cmd == CMD_SET_CAL:
+            self.rtc["ctrl"] = p[0] & 0x3F
+            self._w(0x8D, bytes([self.rtc["ctrl"]]))
+        elif cmd == CMD_REBOOT_BOOT:
+            self._w(0x8E)
+            self.mode = "boot"
+        else:
+            self._w(0xEE, b"\xFF")
+
+    def _handle_boot(self, cmd, p):
+        """模拟 bootloader：只认 PING + BCMD_*，其他回错误"""
+        if cmd == CMD_PING:
+            s = b"M48T58-BOOT 1.0"
+            self._w(0x81, s + bytes([(APP_MAX_SIZE >> 8) & 0xFF, APP_MAX_SIZE & 0xFF]))
+        elif cmd == BCMD_INFO:
+            base = 0x08004000
+            self._w(0xE0, struct.pack("<II", base, APP_MAX_SIZE) + b"M48T58-BOOT 1.0")
+        elif cmd == BCMD_ERASE:
+            self.flash = bytearray(b"\xFF" * APP_MAX_SIZE)
+            self._w(0xE1)
+        elif cmd == BCMD_WRITE:
+            off = struct.unpack("<I", p[:4])[0]
+            data = p[4:]
+            self.flash[off:off + len(data)] = data
+            self._w(0xE2)
+        elif cmd == BCMD_FINISH:
+            ln, crc = struct.unpack("<II", p[:8])
+            import zlib
+            if zlib.crc32(bytes(self.flash[:ln])) & 0xFFFFFFFF != crc:
+                self._w(0xEE, b"\x03")
+                return
+            self.app_image = bytes(self.flash[:ln])
+            self.mode = "app"
+            self._w(0xE3)
         else:
             self._w(0xEE, b"\xFF")
 
@@ -172,6 +218,37 @@ def main():
 
         dev.set_ble()
         check("电池监测命令", True)
+
+        # ---- 高精度测频 + 校准位 ----
+        pr = dev.ft_precise()
+        check("高精度测频", pr["edges"] == 512 and abs(pr["hz"] - 512.0) < 1e-6,
+              f"{pr['hz']:.4f} Hz，用时 {pr['us']} µs")
+        fw.ft_us = 1_000_020            # 512 边沿用 1000020µs → 511.9898 Hz（约 -20 ppm）
+        pr = dev.ft_precise()
+        check("高精度测频(偏慢)", pr["hz"] < 512 and -20.5 < pr["ppm"] < -19.5,
+              f"{pr['hz']:.4f} Hz {pr['ppm']:+.1f} ppm")
+        v = dev.set_cal(0, 10)
+        check("写校准位（负校准 10 步）", v == 0x0A and fw.rtc["ctrl"] == 0x0A,
+              f"读回 0x{v:02X}")
+        v = dev.set_cal(1, 5)
+        check("写校准位（正校准 5 步）", v == 0x25 and fw.rtc["ctrl"] == 0x25,
+              f"读回 0x{v:02X}")
+
+        # ---- 串口升级（假 bootloader 全流程） ----
+        image = bytes(((i * 7 + 3) & 0xFF) for i in range(5000))
+        ver = dev.upgrade_firmware(image)
+        check("串口升级 boot→擦→写→CRC→跳回 app",
+              ver == "M48T58-PGM 1.1.0" and fw.app_image == image,
+              f"{ver}，写回 {len(fw.app_image or b'')} 字节")
+
+        # 上次升级中断（设备停在 bootloader）后重试也能升上去
+        dev.reboot_boot()
+        time.sleep(0.05)
+        image2 = bytes(((i * 11 + 5) & 0xFF) for i in range(3000))
+        ver2 = dev.upgrade_firmware(image2)
+        check("升级中断停在 boot 后重试",
+              ver2 == "M48T58-PGM 1.1.0" and fw.app_image == image2,
+              f"{ver2}，写回 {len(fw.app_image or b'')} 字节")
 
         check("写/校验帧长不超固件上限",
               fw.max_len_seen <= FIRMWARE_MAX_LEN,
